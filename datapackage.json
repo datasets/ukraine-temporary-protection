@@ -1,0 +1,219 @@
+{
+  "name": "ukraine-temporary-protection",
+  "title": "Ukrainians under Temporary Protection in Europe, by Country, Monthly since 2022",
+  "description": "How many people from Ukraine live under the EU's temporary protection in each European country, at the end of every month since March 2022. Almost five years after Russia's full-scale invasion, the number is not falling: it reached a new high of 4.4 million Ukrainians in the EU in August 2026. Germany hosts the most (1.27 million), Czechia the most for its size (36 per 1,000 residents). From Eurostat, updated monthly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "Ukraine",
+    "Ukrainian refugees",
+    "temporary protection",
+    "refugees in Europe",
+    "Eurostat",
+    "migration",
+    "war in Ukraine",
+    "asylum",
+    "Germany",
+    "Poland",
+    "Czechia"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Eurostat data are reusable under CC BY 4.0 (Commission Decision 2011/833/EU); source: Eurostat (migr_asytpsm, demo_pjan).",
+      "path": "https://ec.europa.eu/eurostat/about-us/policies/copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Beneficiaries of temporary protection at the end of the month by citizenship, age and sex - monthly data (migr_asytpsm)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/migr_asytpsm/default/table"
+    },
+    {
+      "title": "Eurostat, Population on 1 January by age and sex (demo_pjan)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "resources": {
+        "monthly": {
+          "key": [
+            "month",
+            "geo"
+          ],
+          "dateField": "month",
+          "minRows": 1400
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "latest",
+      "path": "data/latest.csv",
+      "title": "Ukrainians under temporary protection in each country, latest month, and per 1,000 residents",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "geo"
+        ],
+        "fields": [
+          {
+            "name": "geo",
+            "type": "string",
+            "description": "Eurostat country code (EU27_2020 = the EU as a whole; EL = Greece)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Latest month with data for the country."
+          },
+          {
+            "name": "ukrainians",
+            "type": "integer",
+            "description": "Ukrainian citizens under temporary protection at the end of that month."
+          },
+          {
+            "name": "population_year",
+            "type": "year",
+            "description": "Year of the population figure (1 January)."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Population on 1 January of that year."
+          },
+          {
+            "name": "ukrainians_per_1000",
+            "type": "number",
+            "description": "Ukrainians under temporary protection per 1,000 residents."
+          }
+        ]
+      }
+    },
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "title": "People under temporary protection at the end of each month, by host country",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month",
+          "geo"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month (people under protection at its end)."
+          },
+          {
+            "name": "geo",
+            "type": "string",
+            "description": "Eurostat country code (EU27_2020 = the EU as a whole)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "ukrainians",
+            "type": "integer",
+            "description": "Ukrainian citizens under temporary protection; blank where not reported."
+          },
+          {
+            "name": "all_citizenships",
+            "type": "integer",
+            "description": "People of all citizenships under temporary protection (Ukrainians plus others who fled Ukraine); blank where not reported."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "per-1000",
+      "title": "Czechia hosts the most Ukrainians for its size, 36 per 1,000 residents; Germany the most in number",
+      "description": "Ukrainians under temporary protection per 1,000 residents, latest month (mostly September or October 2026), by host country.",
+      "resources": [
+        "latest"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 620,
+        "transform": [
+          {
+            "filter": "datum.geo != 'EU27_2020'"
+          },
+          {
+            "calculate": "toNumber(datum.ukrainians_per_1000)",
+            "as": "rate"
+          },
+          {
+            "calculate": "toNumber(datum.ukrainians)",
+            "as": "n"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#0057b7"
+        },
+        "encoding": {
+          "y": {
+            "field": "country",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null
+            }
+          },
+          "x": {
+            "field": "rate",
+            "type": "quantitative",
+            "axis": {
+              "title": "Ukrainians under temporary protection per 1,000 residents"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "type": "nominal",
+              "title": "Country"
+            },
+            {
+              "field": "rate",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Per 1,000"
+            },
+            {
+              "field": "n",
+              "type": "quantitative",
+              "format": ",",
+              "title": "People"
+            },
+            {
+              "field": "month",
+              "type": "nominal",
+              "title": "Month"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
