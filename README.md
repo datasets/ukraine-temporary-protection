@@ -11,7 +11,7 @@ Almost five years after Russia's full-scale invasion, the number of Ukrainians l
 - `data/latest.csv`: for each country, the latest month reported (mostly September or October 2026), Ukrainians under temporary protection, the population on 1 January 2025 and Ukrainians per 1,000 residents.
 - `data/monthly.csv`: the number at the end of each month by host country, for Ukrainian citizens and for all citizenships (about 98% are Ukrainian; the rest are other people who fled Ukraine), since March 2022.
 
-Temporary protection is the EU status given to people fleeing the war in Ukraine since March 2022, extended to March 2027. The figures count people holding the status at the end of each month, not arrivals; countries report with a delay, so the latest month has fewer countries and no EU total, and some countries started reporting later in 2022. Ukrainians who hold other residence permits, or who live in the UK, Moldova or elsewhere, are not included. Per-1,000 rates use Eurostat's population on 1 January 2025.
+Temporary protection is the EU status given to people fleeing the war in Ukraine since March 2022. The figures count people holding the status at the end of each month, not arrivals; countries report with a delay, so the latest month has fewer countries and no EU total, and some countries started reporting later in 2022. Ukrainians who hold other residence permits, or who live in the UK, Moldova or elsewhere, are not included. Per-1,000 rates use Eurostat's population on 1 January 2025.
 
 ## Source and licence
 
