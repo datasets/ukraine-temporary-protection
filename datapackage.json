@@ -1,7 +1,7 @@
 {
   "name": "ukraine-temporary-protection",
   "title": "Ukrainians under Temporary Protection in Europe, by Country, Monthly since 2022",
-  "description": "The number of Ukrainians under the EU's temporary protection peaked at 4.4 million in August 2026, four and a half years after Russia's full-scale invasion, and was 4.3 million in October; Germany hosts the most (1.27 million) and Czechia the most for its size (36 per 1,000 residents). How many people from Ukraine live under temporary protection in each European country at the end of every month since March 2022, from Eurostat. Updated monthly.",
+  "description": "Ukrainians under the EU's temporary protection numbered 4.3 million in October 2026, just below August's peak of 4.4 million. Germany hosts the most, and Czechia the most for its size: 36 per 1,000 residents. Every European host country, monthly since March 2022.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
